@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bluntly Based Studios</title>
-  <meta name="description" content="Bluntly Based Studios.">
+  <meta name="description" content="Bluntly Based Studios. Independent game studio. First work in development.">
   <meta name="theme-color" content="#000000">
   <meta name="color-scheme" content="dark">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -14,7 +14,9 @@
     :root {
       --black: #000000;
       --bone: #efeae0;
+      --ash: #c7c3b9;
       --grey: #8d8a85;
+      --muted: #5d5a55;
       --pad: clamp(20px, 3.6vw, 56px);
       --display: "Helvetica Neue", "Arial Black", "Inter", Arial, system-ui, sans-serif;
       --text: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
@@ -40,7 +42,7 @@
       text-rendering: optimizeLegibility;
     }
 
-    .page {
+    .top {
       min-height: 100vh;
       min-height: 100svh;
       display: grid;
@@ -56,7 +58,7 @@
       height: clamp(48px, 5vw, 64px);
     }
 
-    main {
+    .hero {
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -105,7 +107,8 @@
       text-transform: uppercase;
     }
 
-    footer {
+    .brandline {
+      margin: 0;
       color: var(--grey);
       font-size: 0.72rem;
       font-weight: 700;
@@ -114,8 +117,155 @@
       line-height: 1.4;
     }
 
+    .block {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+      padding: clamp(56px, 7vw, 104px) var(--pad);
+      border-top: 2px solid var(--bone);
+    }
+
+    .idx {
+      margin: 0;
+      color: var(--grey);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      line-height: 1.4;
+    }
+
+    .block-body {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(16px, 2.2vw, 28px);
+      min-width: 0;
+    }
+
+    h2 {
+      margin: 0;
+      font-family: var(--display);
+      font-weight: 900;
+      font-size: clamp(2rem, 4.6vw, 4.25rem);
+      line-height: 0.92;
+      letter-spacing: -0.035em;
+      text-transform: uppercase;
+      text-wrap: balance;
+    }
+
+    .body {
+      margin: 0;
+      max-width: 34em;
+      color: var(--ash);
+      font-size: clamp(1rem, 1.35vw, 1.2rem);
+      line-height: 1.5;
+    }
+
+    .contact {
+      background: var(--bone);
+      color: var(--black);
+      border-top-color: var(--bone);
+    }
+
+    .contact .idx {
+      color: var(--muted);
+    }
+
+    .links {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: clamp(16px, 2vw, 26px);
+    }
+
+    .biglink {
+      display: inline-block;
+      max-width: 100%;
+      color: inherit;
+      font-family: var(--display);
+      font-weight: 900;
+      font-size: clamp(1.5rem, 3.4vw, 3rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-bottom: 0.07em solid currentColor;
+      padding-bottom: 0.08em;
+      overflow-wrap: anywhere;
+    }
+
+    .biglink:hover {
+      border-bottom-color: transparent;
+    }
+
+    .biglink:focus-visible,
+    .foot-link:focus-visible {
+      outline: 3px solid currentColor;
+      outline-offset: 4px;
+    }
+
+    .foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px 32px;
+      padding: clamp(24px, 3vw, 40px) var(--pad);
+      background: var(--black);
+      color: var(--grey);
+    }
+
+    .foot-id {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .foot-mark {
+      display: block;
+      width: auto;
+      height: 26px;
+      flex: none;
+    }
+
+    .foot-copy {
+      margin: 0;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      line-height: 1.4;
+    }
+
+    .foot-link {
+      color: var(--bone);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      line-height: 1.4;
+      border-bottom: 1px solid var(--bone);
+      padding-bottom: 2px;
+    }
+
+    .foot-link:hover {
+      border-bottom-color: transparent;
+    }
+
+    @media (min-width: 900px) {
+      .block {
+        grid-template-columns: minmax(100px, 0.2fr) minmax(0, 1fr);
+        column-gap: clamp(24px, 4vw, 72px);
+      }
+
+      .idx {
+        padding-top: 0.7em;
+      }
+    }
+
     @media (max-width: 640px) {
-      .page {
+      .top {
         row-gap: clamp(40px, 8vh, 72px);
       }
 
@@ -127,13 +277,12 @@
   </style>
 </head>
 <body>
-  <!-- Contact placeholder: mailto:hello@example.com -->
-  <div class="page">
+  <div class="top">
     <header>
       <img class="mark" src="assets/logo.svg" width="64" height="64" alt="Bluntly Based Studios">
     </header>
 
-    <main>
+    <div class="hero">
       <h1>
         <span>Bluntly</span>
         <span>Based</span>
@@ -143,9 +292,47 @@
       <div class="copy">
         <p class="lead">Built to make an impact.</p>
       </div>
-    </main>
+    </div>
 
-    <footer>Bluntly Based Studios</footer>
+    <p class="brandline">Bluntly Based Studios</p>
   </div>
+
+  <main>
+    <section class="block" id="studio" aria-labelledby="studio-title">
+      <p class="idx" aria-hidden="true">01</p>
+      <div class="block-body">
+        <h2 id="studio-title">We make games.</h2>
+        <p class="body">An independent game studio. We make games in a pixelated low poly style.</p>
+      </div>
+    </section>
+
+    <section class="block" id="development" aria-labelledby="development-title">
+      <p class="idx" aria-hidden="true">02</p>
+      <div class="block-body">
+        <h2 id="development-title">In development</h2>
+        <p class="body">The first work is on the way.</p>
+      </div>
+    </section>
+
+    <section class="block contact" id="contact" aria-labelledby="contact-title">
+      <p class="idx" aria-hidden="true">03</p>
+      <div class="block-body">
+        <h2 id="contact-title">Contact</h2>
+        <div class="links">
+          <a class="biglink" href="https://bluntdbstudios.io">bluntdbstudios.io</a>
+          <!-- EMAIL PLACEHOLDER: replace REPLACE_WITH_REAL_EMAIL with the real address in both mailto links (here and in the footer). The visible text can stay Email. -->
+          <a class="biglink" href="mailto:REPLACE_WITH_REAL_EMAIL">Email</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-id">
+      <img class="foot-mark" src="assets/logo.svg" width="26" height="27" alt="">
+      <p class="foot-copy">&copy; 2026 Bluntly Based Studios</p>
+    </div>
+    <a class="foot-link" href="mailto:REPLACE_WITH_REAL_EMAIL">Email</a>
+  </footer>
 </body>
 </html>
