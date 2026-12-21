@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bluntly Based Studios</title>
-  <meta name="description" content="Bluntly Based Studios. Independent game studio. First work in development.">
+  <meta name="description" content="Bluntly Based Studios. Independent game studio.">
   <meta name="theme-color" content="#000000">
   <meta name="color-scheme" content="dark">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -202,6 +202,22 @@
       letter-spacing: -0.02em;
     }
 
+    .biglink-url {
+      text-transform: none;
+      letter-spacing: -0.02em;
+    }
+
+    .scheme {
+      display: block;
+      margin-bottom: 0.22em;
+      color: var(--muted);
+      font-family: var(--text);
+      font-size: 0.34em;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      line-height: 1;
+    }
+
     .biglink:focus-visible,
     .foot-link:focus-visible {
       outline: 3px solid currentColor;
@@ -280,7 +296,11 @@
       }
 
       .biglink {
-        font-size: clamp(1.25rem, 5.5vw, 1.6rem);
+        font-size: clamp(1.15rem, 4.6vw, 1.6rem);
+      }
+
+      .biglink-url {
+        font-size: clamp(0.9rem, 4.2vw, 1.5rem);
       }
     }
   </style>
@@ -311,24 +331,16 @@
       <p class="idx" aria-hidden="true">01</p>
       <div class="block-body">
         <h2 id="studio-title">We make games.</h2>
-        <p class="body">An independent game studio. We make games in a pixelated low poly style.</p>
-      </div>
-    </section>
-
-    <section class="block" id="development" aria-labelledby="development-title">
-      <p class="idx" aria-hidden="true">02</p>
-      <div class="block-body">
-        <h2 id="development-title">In development</h2>
-        <p class="body">The first work is on the way.</p>
+        <p class="body">An independent game studio.</p>
       </div>
     </section>
 
     <section class="block contact" id="contact" aria-labelledby="contact-title">
-      <p class="idx" aria-hidden="true">03</p>
+      <p class="idx" aria-hidden="true">02</p>
       <div class="block-body">
         <h2 id="contact-title">Contact</h2>
         <div class="links">
-          <a class="biglink" href="https://bluntdbstudios.io">bluntdbstudios.io</a>
+          <a class="biglink biglink-url" href="https://bluntly-based-studios.github.io"><span class="scheme">https://</span>bluntly-based-studios.github.io</a>
           <a class="biglink biglink-mail" href="mailto:leroyexell@gmail.com">leroyexell@gmail.com</a>
         </div>
       </div>
