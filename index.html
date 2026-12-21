@@ -197,6 +197,11 @@
       border-bottom-color: transparent;
     }
 
+    .biglink-mail {
+      text-transform: none;
+      letter-spacing: -0.02em;
+    }
+
     .biglink:focus-visible,
     .foot-link:focus-visible {
       outline: 3px solid currentColor;
@@ -273,6 +278,10 @@
         font-size: clamp(3.25rem, 16.5vw, 6rem);
         line-height: 0.86;
       }
+
+      .biglink {
+        font-size: clamp(1.25rem, 5.5vw, 1.6rem);
+      }
     }
   </style>
 </head>
@@ -320,8 +329,7 @@
         <h2 id="contact-title">Contact</h2>
         <div class="links">
           <a class="biglink" href="https://bluntdbstudios.io">bluntdbstudios.io</a>
-          <!-- EMAIL PLACEHOLDER: replace REPLACE_WITH_REAL_EMAIL with the real address in both mailto links (here and in the footer). The visible text can stay Email. -->
-          <a class="biglink" href="mailto:REPLACE_WITH_REAL_EMAIL">Email</a>
+          <a class="biglink biglink-mail" href="mailto:leroyexell@gmail.com">leroyexell@gmail.com</a>
         </div>
       </div>
     </section>
@@ -332,7 +340,7 @@
       <img class="foot-mark" src="assets/logo.svg" width="26" height="27" alt="">
       <p class="foot-copy">&copy; 2026 Bluntly Based Studios</p>
     </div>
-    <a class="foot-link" href="mailto:REPLACE_WITH_REAL_EMAIL">Email</a>
+    <a class="foot-link" href="mailto:leroyexell@gmail.com">Email</a>
   </footer>
 </body>
 </html>
