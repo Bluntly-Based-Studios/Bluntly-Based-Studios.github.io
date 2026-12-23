@@ -85,10 +85,119 @@
       overflow-x: clip;
     }
 
+    .head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
     .mark {
       display: block;
       width: auto;
       height: clamp(48px, 5vw, 64px);
+    }
+
+    .menu-btn {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: 10px 0;
+      background: none;
+      border: 0;
+      cursor: pointer;
+    }
+
+    .menu-btn span {
+      display: block;
+      width: 34px;
+      height: 3px;
+      background: #ffffff;
+    }
+
+    .menu-btn:focus-visible,
+    .menu-close:focus-visible {
+      outline: 3px solid currentColor;
+      outline-offset: 4px;
+    }
+
+    html.menu-open,
+    html.menu-open body {
+      overflow: hidden;
+    }
+
+    .menu {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      background: #0b0b0b;
+      overflow-y: auto;
+    }
+
+    .menu[hidden] {
+      display: none;
+    }
+
+    .menu .head {
+      padding: var(--pad);
+    }
+
+    .menu-close {
+      padding: 4px 0;
+      background: none;
+      border: 0;
+      color: var(--bone);
+      font-family: var(--text);
+      font-size: 34px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .menu-nav {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: clamp(32px, 6vw, 72px) var(--pad) var(--pad);
+    }
+
+    .menu-caption {
+      margin: 0 0 clamp(16px, 2.4vw, 32px);
+      color: #8a8a8a;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .menu-links {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: clamp(6px, 1.2vw, 16px);
+    }
+
+    .menu-link {
+      color: #8a8a8a;
+      font-family: var(--display);
+      font-weight: 900;
+      font-size: clamp(3.25rem, 12vw, 104px);
+      line-height: 1;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .menu-link:hover,
+    .menu-link.is-active {
+      color: #ffffff;
+    }
+
+    .menu-link:focus-visible {
+      outline: 3px solid currentColor;
+      outline-offset: 6px;
     }
 
     .hero {
@@ -309,9 +418,14 @@
   </style>
 </head>
 <body>
-  <div class="top">
-    <header>
+  <div class="top" id="top">
+    <header class="head">
       <img class="mark" src="assets/logo.svg" width="64" height="64" alt="Bluntly Based Studios">
+      <button class="menu-btn" type="button" aria-label="Open menu" aria-controls="menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
     </header>
 
     <div class="hero">
@@ -351,5 +465,81 @@
     </div>
     <a class="foot-link" href="mailto:leroyexell@gmail.com">Email</a>
   </footer>
+
+  <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+    <div class="head">
+      <img class="mark" src="assets/logo.svg" width="64" height="64" alt="">
+      <button class="menu-close" type="button" aria-label="Close menu">&#x2715;</button>
+    </div>
+    <nav class="menu-nav" aria-label="Menu">
+      <p class="menu-caption">Menu</p>
+      <div class="menu-links" id="menu-links"></div>
+    </nav>
+  </div>
+
+  <script>
+    // To add a menu tab, add one line here:
+    // { label: "Games", href: "#games" },
+    const MENU = [
+      { label: "Home", href: "#top" },
+      { label: "Studio", href: "#studio" },
+      { label: "Contact", href: "#contact" }
+    ];
+
+    const root = document.documentElement;
+    const menu = document.getElementById("menu");
+    const openBtn = document.querySelector(".menu-btn");
+    const closeBtn = menu.querySelector(".menu-close");
+    const list = document.getElementById("menu-links");
+
+    const links = MENU.map((item) => {
+      const a = document.createElement("a");
+      a.className = "menu-link";
+      a.href = item.href;
+      a.textContent = item.label;
+      a.addEventListener("click", () => {
+        markActive(item.href);
+        closeMenu(false);
+      });
+      list.appendChild(a);
+      return { href: item.href, el: a };
+    });
+
+    function markActive(href) {
+      links.forEach((l) => l.el.classList.toggle("is-active", l.href === href));
+    }
+
+    function currentHref() {
+      const line = window.innerHeight * 0.5;
+      let active = "#top";
+      links.forEach(({ href }) => {
+        if (href === "#top") return;
+        const el = document.querySelector(href);
+        if (el && el.getBoundingClientRect().top <= line) active = href;
+      });
+      return active;
+    }
+
+    function openMenu() {
+      markActive(currentHref());
+      menu.hidden = false;
+      root.classList.add("menu-open");
+      openBtn.setAttribute("aria-expanded", "true");
+      closeBtn.focus();
+    }
+
+    function closeMenu(returnFocus) {
+      menu.hidden = true;
+      root.classList.remove("menu-open");
+      openBtn.setAttribute("aria-expanded", "false");
+      if (returnFocus !== false) openBtn.focus({ preventScroll: true });
+    }
+
+    openBtn.addEventListener("click", openMenu);
+    closeBtn.addEventListener("click", () => closeMenu(true));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !menu.hidden) closeMenu(true);
+    });
+  </script>
 </body>
 </html>
